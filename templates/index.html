@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenNet Fiber</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .table-container { overflow-x: auto; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        .expired-row { background-color: #ffcccc !important; color: #cc0000; font-weight: bold; }
+        .summary { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+<h2>GreenNet Fiber</h2>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Name</th>
+                <th>CID</th>
+                <th>Phone</th>
+                <th>Expiry</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr class="{{ 'expired-row' if user.is_expired }}">
+                <td>{{ loop.index }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.cid }}</td>
+                <td>{{ user.phone }}</td>
+                <td>{{ user.expiry }}</td>
+                <td>{{ user.price }}</td>
+                <td><button>Delete</button></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="summary">
+    <p>Total Users: {{ total_users }} | Total Amount: {{ total_amount }} Kyats</p>
+</div>
+
+</body>
+</html>
